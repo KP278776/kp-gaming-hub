@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KP GAMES - Play Free Online</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090710;color:white;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#130d22;border-bottom:1px solid #39205c;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:900;color:#bd80ff}
+.logo span{color:white}
+header small{color:#b99bcf}
+.hero{text-align:center;padding:45px 15px 30px;background:linear-gradient(135deg,#241044,#0c0915)}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero h1 span{color:#bd80ff}
+.hero p{color:#c7b9d7}
+.search{width:min(90%,420px);padding:14px;border-radius:10px;border:1px solid #6840a0;background:#171022;color:white;font-size:16px;margin-top:15px}
+.categories{text-align:center;padding:22px 10px}
+.categories button,.playbtn{border:0;border-radius:25px;padding:10px 18px;margin:5px;background:#291740;color:white;cursor:pointer}
+.categories button.active,.categories button:hover,.playbtn{background:#8c45dc;color:white}
+h2{text-align:center;color:#d5aaff}
+.games{padding:10px 5% 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:17px;max-width:1100px;margin:auto}
+.card{background:#171121;border:1px solid #38234d;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:17px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#b66aff}
+.art{height:115px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#38205b,#171020)}
+.card h3{margin:14px 5px 5px}
+.card p{font-size:12px;color:#bbaacb}
+.playbtn{font-size:14px;font-weight:bold}
+#gameArea{display:none;position:fixed;inset:0;background:#0b0812;z-index:10;overflow:auto;padding:20px;text-align:center}
+#gameArea h2{margin-top:25px}
+#gameArea button{cursor:pointer;border:0;border-radius:10px;background:#8742d0;color:white;padding:12px 17px;margin:7px;font-size:16px}
+#gameArea input{padding:12px;border-radius:8px;border:1px solid #8d55c8;background:#171121;color:white;width:100px}
+#gameArea .close{background:#393044;position:sticky;top:0;float:right}
+#playbox{clear:both;max-width:550px;margin:40px auto;background:#171121;border:1px solid #533078;padding:25px;border-radius:16px;min-height:280px}
+#playbox button{min-width:48px}
+#message{color:#d7aaff;font-size:19px;min-height:35px}
+footer{text-align:center;padding:25px;background:#130d22;color:#aa94bc}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KP <span>GAMES</span> 🎮</div>
+<small>FREE ONLINE GAMES</small>
+</header>
+<section class="hero">
+<h1>PLAY. <span>HAVE FUN.</span> REPEAT.</h1>
+<p>Discover awesome free games. No downloads needed!</p>
+<input class="search" id="search" placeholder="🔍 Search games..." oninput="renderGames()">
+</section>
+<div class="categories">
+<button class="active" onclick="filter('All',this)">All Games</button>
+<button onclick="filter('Puzzle',this)">Puzzle</button>
+<button onclick="filter('Arcade',this)">Arcade</button>
+<button onclick="filter('Casual',this)">Casual</button>
+</div>
+<h2>🔥 POPULAR GAMES</h2>
+<main class="games" id="games"></main>
+<div id="gameArea">
+<button class="close" onclick="closeGame()">✕ Close</button>
+<div id="playbox">
+<h2 id="gameTitle"></h2>
+<div id="gameContent"></div>
+<div id="message"></div>
+</div>
+</div>
+<footer>© 2026 KP GAMES | Play Free, Play Happy ❤️</footer>
+<script>
+const data=[
+{name:"Memory Match",icon:"🧠",cat:"Puzzle"},
+{name:"Tap Dash",icon:"🏃",cat:"Arcade"},
+{name:"Snake",icon:"🐍",cat:"Arcade"},
+{name:"Brick Breaker",icon:"🧱",cat:"Arcade"},
+{name:"Number Guess",icon:"🎯",cat:"Puzzle"},
+{name:"Rock Paper Scissors",icon:"✊",cat:"Casual"}
+];
+let category="All",cleanup=null;
+function renderGames(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("games").innerHTML=data.filter(g=>(category==="All"||g.cat===category)&&g.name.toLowerCase().includes(q)).map(g=>`
+<div class="card"><div class="art">${g.icon}</div><h3>${g.name}</h3><p>${g.cat} Game</p><button class="playbtn" onclick="startGame('${g.name}')">▶ PLAY NOW</button></div>`).join("");
+}
+function filter(c,b){
+category=c;
+document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");renderGames();
+}
+function startGame(name){
+if(cleanup){cleanup();cleanup=null}
+document.getElementById("gameArea").style.display="block";
+document.getElementById("gameTitle").textContent=name;
+document.getElementById("gameContent").innerHTML="";
+document.getElementById("message").textContent="";
+if(name==="Memory Match")memory();
+if(name==="Tap Dash")tapDash();
+if(name==="Snake")snake();
+if(name==="Brick Breaker")brick();
+if(name==="Number Guess")guess();
+if(name==="Rock Paper Scissors")rps();
+}
+function closeGame(){
+if(cleanup){cleanup();cleanup=null}
+document.getElementById("gameArea").style.display="none";
+}
+function say(t){document.getElementById("message").textContent=t}
+function memory(){
+let a=["🍎","🍌","🐸","🚀","⚽","🐱","🍎","🍌","🐸","🚀","⚽","🐱"];
+a.sort(()=>Math.random()-.5);
+let first=null,lock=false,matched=0;
+let box=document.getElementById("gameContent");
+box.innerHTML='<p>Find all matching pairs!</p><div id="mem" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>';
+a.forEach((v,i)=>{
+let b=document.createElement("button");b.textContent="❔";b.style.height="65px";b.style.fontSize="24px";
+b.onclick=()=>{
+if(lock||b.dataset.done)return;
+b.textContent=v;
+if(!first){first=b;return}
+lock=true;
+if(first.textContent===b.textContent){first.dataset.done=b.dataset.done="1";matched+=2;first=null;lock=false;say("Great match!");if(matched===12)say("🏆 You won!");}
+else{let f=first;first=null;setTimeout(()=>{b.textContent="❔";f.textContent="❔";lock=false},700)}
+};
+document.getElementById("mem").appendChild(b);
+});
+}
+function tapDash(){
+let n=0,done=false;
+document.getElementById("gameContent").innerHTML='<p>Tap the button 20 times as fast as you can!</p><h1 id="count">0 / 20</h1><button id="tap" style="font-size:28px;padding:30px">TAP! ⚡</button>';
+document.getElementById("tap").onclick=()=>{if(done)return;n++;document.getElementById("count").textContent=n+" / 20";if(n===20){done=true;say("🏆 Amazing speed!");}};
+}
+function guess(){
+let target=Math.floor(Math.random()*100)+1,tries=0;
+document.getElementById("gameContent").innerHTML='<p>Guess a number between 1 and 100.</p><input id="number" type="number" min="1" max="100"><button id="check">GUESS</button><button onclick="startGame(\'Number Guess\')">RESTART</button>';
+document.getElementById("check").onclick=()=>{
+let n=Number(document.getElementById("number").value);if(!n||n<1||n>100){say("Enter a number from 1 to 100");return}
+tries++;if(n===target)say("🎉 Correct! Attempts: "+tries);
+else say(n<target?"Too low! Try higher ⬆️":"Too high! Try lower ⬇️");
+};
+}
+function rps(){
+document.getElementById("gameContent").innerHTML='<p>Choose your move!</p><button onclick="move(\'Rock\')">🪨 Rock</button><button onclick="move(\'Paper\')">📄 Paper</button><button onclick="move(\'Scissors\')">✂️ Scissors</button>';
+}
+function move(p){
+let a=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)];
+say("You: "+p+" | Computer: "+a+" — "+(p===a?"Draw!":(p==="Rock"&&a==="Scissors"||p==="Paper"&&a==="Rock"||p==="Scissors"&&a==="Paper"?"You win! 🎉":"Computer wins!")));
+}
+function snake(){
+let box=document.getElementById("gameContent");
+box.innerHTML='<canvas id="snakeCanvas" width="300" height="300" style="background:#050505;max-width:100%"></canvas><p>Use arrow keys or buttons to move.</p><div><button onclick="change(0,-1)">⬆️</button><br><button onclick="change(-1,0)">⬅️</button><button onclick="change(0,1)">⬇️</button><button onclick="change(1,0)">➡️</button></div><button onclick="startGame(\'Snake\')">RESTART</button>';
+let c=document.getElementById("snakeCanvas"),ctx=c.getContext("2d"),s=[{x:10,y:10}],d={x:1,y:0},food={x:5,y:5},over=false;
+window.change=(x,y)=>{if(x!==-d.x||y!==-d.y)d={x,y}};
+function key(e){let k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k)change(...k)}
+window.addEventListener("keydown",key);
+cleanup=()=>window.removeEventListener("keydown",key);
+let timer=setInterval(()=>{
+if(over)return;
+let h={x:s[0].x+d.x,y:s[0].y+d.y};
+if(h.x<0||h.y<0||h.x>=15||h.y>=15||s.some(p=>p.x===h.x&&p.y===h.y)){over=true;say("Game over! Score: "+(s.length-1));clearInterval(timer);return}
+s.unshift(h);
+if(h.x===food.x&&h.y===food.y){food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)};say("Score: "+(s.length-1))}
+else s.pop();
+ctx.clearRect(0,0,300,300);ctx.fillStyle="red";ctx.fillRect(food.x*20,food.y*20,18,18);ctx.fillStyle="#9c55ff";s.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18));
+},160);
+let old=cleanup;cleanup=()=>{clearInterval(timer);old()};
+}
+function brick(){
+let box=document.getElementById("gameContent");
+box.innerHTML='<canvas id="brickCanvas" width="320" height="350" style="background:#080510;max-width:100%;touch-action:none"></canvas><p>Move your finger or mouse to control the paddle.</p><button onclick="startGame(\'Brick Breaker\')">RESTART</button>';
+let c=document.getElementById("brickCanvas"),ctx=c.getContext("2d"),x=145,y=300,dx=3,dy=-3,paddle=45,score=0,over=false;
+let bricks=Array.from({length:20},(_,i)=>({x:8+(i%5)*63,y:25+Math.floor(i/5)*25,live:true}));
+function moveP(e){let r=c.getBoundingClientRect();paddle=(e.clientX-r.left)*c.width/r.width-40;}
+c.addEventListener("pointermove",moveP);
+cleanup=()=>c.removeEventListener("pointermove",moveP);
+let timer=setInterval(()=>{
+if(over)return;
+x+=dx;y+=dy;
+if(x<6||x>314)dx=-dx;
+if(y<6)dy=-dy;
+if(y>285&&y<310&&x>paddle&&x<paddle+80)dy=-Math.abs(dy);
+bricks.forEach(b=>{if(b.live&&x>b.x&&x<b.x+55&&y>b.y&&y<b.y+17){b.live=false;dy=-dy;score++;}});
+ctx.clearRect(0,0,320,350);
+bricks.forEach(b=>{if(b.live){ctx.fillStyle="#a65aff";ctx.fillRect(b.x,b.y,55,16)}});
+ctx.fillStyle="white";ctx.fillRect(paddle,315,80,10);
+ctx.fillStyle="#ffcc55";ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();
+if(y>345){over=true;say("Game over! Score: "+score);clearInterval(timer);}
+if(score===20){over=true;say("🏆 You cleared every brick!");clearInterval(timer);}
+},16);
+let old=cleanup;cleanup=()=>{clearInterval(timer);old()};
+}
+renderGames();
+</script>
+</body>
+</html>
