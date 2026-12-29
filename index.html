@@ -3,221 +3,173 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KP GAMING HUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP GAMING HUB - Play Free Online Games</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090811;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#100d20;border-bottom:1px solid #29203e;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;color:#b78aff}
+body{margin:0;background:#100b1d;color:white;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#1b1230;border-bottom:1px solid #49316d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:900;color:#c084fc}
 .logo span{color:white}
-nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{margin:25px auto;padding:35px 25px;width:90%;max-width:1200px;border-radius:22px;background:linear-gradient(120deg,#35136e,#7a31c9,#21113c);min-height:210px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px}
-.hero p{color:#e5d7ff;line-height:1.5}
-.hero button,.play{background:#fff;color:#481b86;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
-.hero-art{font-size:90px}
-main{width:90%;max-width:1200px;margin:30px auto}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 16px}
-.section-title h2{font-size:22px;margin:0}
-.pill{font-size:12px;color:#c8a6ff;background:#24153c;padding:7px 12px;border-radius:30px}
-.search{width:100%;padding:14px 16px;border-radius:10px;border:1px solid #392b51;background:#151222;color:white;font-size:15px;outline:none}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}
-.filters button{background:#191528;color:#ddd;border:1px solid #332746;padding:9px 15px;border-radius:30px;cursor:pointer}
-.filters button.active,.filters button:hover{background:#783bd0;color:white}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:17px}
-.game{background:#151222;border:1px solid #29213b;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
-.game:hover{transform:translateY(-5px);border-color:#a36aff}
-.thumb{height:125px;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(135deg,#29144d,#48237b)}
-.game-info{padding:13px}
-.game-info h3{font-size:15px;margin:0 0 7px}
-.game-info p{margin:0;color:#aaa;font-size:12px}
-.tag{display:inline-block;color:#c7a1ff;font-size:11px;margin-top:9px}
-footer{text-align:center;color:#888;padding:35px 15px;border-top:1px solid #29203b;margin-top:45px;font-size:13px}
-#overlay{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal{width:100%;max-width:550px;max-height:90vh;overflow:auto;background:#171326;border:1px solid #493568;border-radius:18px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{margin:0}
-.close{background:#342548;color:white;border:0;border-radius:8px;padding:9px 13px;font-size:18px;cursor:pointer}
-#gameArea{margin-top:22px;text-align:center;min-height:220px}
-#gameArea button{background:#8746dc;color:white;border:0;border-radius:8px;padding:11px 16px;margin:6px;cursor:pointer;font-weight:bold}
-#gameArea input{padding:12px;border-radius:8px;border:1px solid #555;background:#0d0b16;color:white;width:100px;font-size:17px}
-.big{font-size:42px;margin:15px}
-.status{color:#c6a4ff;min-height:26px;margin:15px}
-.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:330px;margin:auto}
-.memory button{height:65px;font-size:25px;padding:0!important;background:#32204d!important}
-#snake{background:#080d0b;border:2px solid #7950b8;max-width:100%;border-radius:8px}
-.controls button{min-width:48px}
-@media(max-width:600px){header{padding:15px 5%}nav a{margin-left:9px;font-size:12px}.hero{padding:25px 18px}.hero-art{font-size:60px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:105px}}
+nav{color:#ddd;font-size:14px}
+.hero{text-align:center;padding:55px 15px 35px;background:linear-gradient(135deg,#28104d,#100b1d)}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero h1 span{color:#c084fc}
+.hero p{color:#c9bfd8}
+.search{width:min(90%,450px);padding:14px 18px;border-radius:30px;border:1px solid #8155b9;background:#211632;color:white;font-size:16px;margin-top:15px}
+main{max-width:1150px;margin:auto;padding:25px 18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button,.back,.action{border:0;border-radius:20px;padding:10px 17px;background:#302044;color:white;cursor:pointer}
+.filters button.active,.action{background:#9333ea;color:white}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.game{background:#211632;border:1px solid #3c2a53;border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s}
+.game:hover{transform:translateY(-5px);border-color:#bd80ff}
+.art{height:135px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#42216d,#171126)}
+.info{padding:16px}
+.info h3{margin:0 0 8px}
+.info p{color:#b9adc8;font-size:13px;margin:0 0 13px}
+.tag{font-size:11px;color:#d8b4fe}
+#play{display:none;max-width:850px;margin:25px auto;padding:20px}
+#play h2{text-align:center;color:#d8b4fe}
+#stage{background:#211632;border:1px solid #49316d;border-radius:16px;padding:22px;text-align:center;min-height:280px}
+#stage button{margin:6px}
+#stage input{padding:12px;border-radius:8px;border:0;width:110px;font-size:17px}
+#stage canvas{max-width:100%;background:#090714;border-radius:10px;touch-action:none}
+.big{font-size:55px;margin:15px}
+.back{margin-bottom:15px}
+footer{text-align:center;padding:35px;color:#9686a9;font-size:13px}
+@media(max-width:500px){.hero h1{font-size:29px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:105px;font-size:48px}.info{padding:12px}.info h3{font-size:15px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">KP <span>GAMING HUB</span></div>
- <nav><a href="#home">Home</a><a href="#games">Games</a></nav>
+<div class="logo">KP <span>GAMING HUB</span> 🎮</div>
+<nav>PLAY FREE • HAVE FUN</nav>
 </header>
 
-<section class="hero" id="home">
- <div>
-  <h1>PLAY. HAVE FUN. REPEAT.</h1>
-  <p>Your gaming zone is here.<br>Discover free games and challenge yourself!</p>
-  <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES →</button>
- </div>
- <div class="hero-art">🎮</div>
+<section class="hero">
+<h1>WELCOME TO <span>KP GAMING HUB</span></h1>
+<p>Your world of free online games. Play anytime, anywhere!</p>
+<input class="search" id="search" placeholder="🔍 Search games..." oninput="filterGames()">
 </section>
 
-<main id="games">
- <div class="section-title"><h2>⭐ Featured Games</h2><span class="pill">HAND PICKED</span></div>
- <div class="games" id="featured"></div>
-
- <div class="section-title"><h2>🔥 Explore Games</h2><span class="pill">FREE TO PLAY</span></div>
- <input class="search" id="search" placeholder="🔍 Search your favourite game..." oninput="render()">
- <div class="filters">
-  <button class="active" onclick="filterGames('All',this)">All</button>
-  <button onclick="filterGames('Puzzle',this)">Puzzle</button>
-  <button onclick="filterGames('Arcade',this)">Arcade</button>
-  <button onclick="filterGames('Casual',this)">Casual</button>
- </div>
- <div class="games" id="gameGrid"></div>
+<main id="home">
+<h2>🔥 Explore Games</h2>
+<div class="filters">
+<button class="active" onclick="category('All',this)">All Games</button>
+<button onclick="category('Arcade',this)">Arcade</button>
+<button onclick="category('Puzzle',this)">Puzzle</button>
+<button onclick="category('Action',this)">Action</button>
+<button onclick="category('Classic',this)">Classic</button>
+</div>
+<div class="games" id="games"></div>
 </main>
 
-<div id="overlay">
- <div class="modal">
-  <div class="modal-head"><h2 id="gameTitle">Game</h2><button class="close" onclick="closeGame()">✕</button></div>
-  <div id="gameArea"></div>
- </div>
-</div>
+<section id="play">
+<button class="back" onclick="goHome()">← Back to Games</button>
+<h2 id="gameTitle"></h2>
+<div id="stage"></div>
+</section>
 
-<footer>© 2026 KP GAMING HUB · Made for gamers ❤️</footer>
+<footer>© 2026 KP GAMING HUB • Made for gamers 💜</footer>
 
 <script>
-const games=[
- {id:'memory',name:'Memory Match',emoji:'🧠',cat:'Puzzle',desc:'Match all the pairs'},
- {id:'tap',name:'Tap Dash',emoji:'⚡',cat:'Arcade',desc:'Tap as fast as you can'},
- {id:'guess',name:'Number Guess',emoji:'🔢',cat:'Puzzle',desc:'Find the hidden number'},
- {id:'rps',name:'Rock Paper Scissors',emoji:'✊',cat:'Casual',desc:'Challenge the computer'},
- {id:'reaction',name:'Reaction Test',emoji:'🚦',cat:'Arcade',desc:'Test your reflexes'},
- {id:'snake',name:'Snake Game',emoji:'🐍',cat:'Arcade',desc:'Eat and grow longer'}
+const list=[
+{name:"Tap Dash",icon:"🏃",desc:"Jump and avoid obstacles!",cat:"Arcade",id:"tap"},
+{name:"Memory Match",icon:"🧠",desc:"Find all matching pairs.",cat:"Puzzle",id:"memory"},
+{name:"Snake Game",icon:"🐍",desc:"Eat, grow and beat your score.",cat:"Classic",id:"snake"},
+{name:"Guess the Number",icon:"🔢",desc:"Can you guess the secret number?",cat:"Puzzle",id:"guess"},
+{name:"Rock Paper Scissors",icon:"✊",desc:"Challenge the computer!",cat:"Classic",id:"rps"},
+{name:"Reaction Test",icon:"⚡",desc:"Test how fast you react.",cat:"Arcade",id:"reaction"},
+{name:"Space Shooter",icon:"🚀",desc:"Defend the galaxy from enemies!",cat:"Action",id:"space"}
 ];
-let currentFilter='All';
-function card(g){return `<article class="game" onclick="startGame('${g.id}')"><div class="thumb">${g.emoji}</div><div class="game-info"><h3>${g.name}</h3><p>${g.desc}</p><span class="tag">${g.cat}</span></div></article>`}
+let current="All";
 function render(){
- let q=document.getElementById('search').value.toLowerCase();
- document.getElementById('gameGrid').innerHTML=games.filter(g=>(currentFilter==='All'||g.cat===currentFilter)&&g.name.toLowerCase().includes(q)).map(card).join('');
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("games").innerHTML=list.filter(g=>(current==="All"||g.cat===current)&&g.name.toLowerCase().includes(q)).map(g=>`
+<div class="game" onclick="start('${g.id}')">
+<div class="art">${g.icon}</div><div class="info"><h3>${g.name}</h3><p>${g.desc}</p><span class="tag">${g.cat} • FREE TO PLAY</span></div></div>`).join("");
 }
-function filterGames(cat,btn){
- currentFilter=cat;
- document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');render();
+function category(c,b){current=c;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
+function filterGames(){render()}
+function goHome(){document.getElementById("home").style.display="block";document.getElementById("play").style.display="none";clearInterval(timer);clearInterval(loop)}
+let timer,loop;
+function start(id){
+clearInterval(timer);clearInterval(loop);
+document.getElementById("home").style.display="none";
+document.getElementById("play").style.display="block";
+let g=list.find(x=>x.id===id);
+document.getElementById("gameTitle").textContent=g.name;
+let s=document.getElementById("stage");
+if(id==="tap")tap(s);
+if(id==="memory")memory(s);
+if(id==="snake")snake(s);
+if(id==="guess")guess(s);
+if(id==="rps")rps(s);
+if(id==="reaction")reaction(s);
+if(id==="space")space(s);
+window.scrollTo(0,0);
 }
-document.getElementById('featured').innerHTML=games.slice(0,3).map(card).join('');
+function tap(s){
+let score=0,over=false;
+s.innerHTML=`<div class="big">🏃</div><h3>Tap to jump over the obstacle!</h3><h2 id="sc">Score: 0</h2><div id="road" style="font-size:35px">🏃　　🪨</div><button class="action" id="jump">JUMP!</button><p id="msg">Tap jump when the rock approaches.</p>`;
+let jump=document.getElementById("jump");
+jump.onclick=()=>{if(over)return;score++;document.getElementById("sc").textContent="Score: "+score;document.getElementById("road").textContent="🏃　✨　🪨";setTimeout(()=>{if(!over)document.getElementById("road").textContent="🏃　　🪨"},250)};
+}
+function memory(s){
+let icons=["🍎","🍌","🍇","🍒","🍉","🥝","🍎","🍌","🍇","🍒","🍉","🥝"].sort(()=>Math.random()-.5),open=[],done=0;
+s.innerHTML=`<h3>Find all 6 matching pairs!</h3><h3 id="pairs">Pairs: 0 / 6</h3><div id="cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px"></div><button class="action" onclick="start('memory')">Restart</button>`;
+let grid=document.getElementById("cards");
+icons.forEach((v,i)=>{let b=document.createElement("button");b.textContent="❔";b.style.cssText="height:65px;font-size:27px;border:0;border-radius:10px;background:#56327c;color:white";b.onclick=()=>{if(b.disabled||open.length===2)return;b.textContent=v;open.push({b,v});if(open.length===2){if(open[0].v===open[1].v){open.forEach(x=>x.b.disabled=true);done++;document.getElementById("pairs").textContent="Pairs: "+done+" / 6";open=[];if(done===6)document.getElementById("pairs").textContent="🎉 You won!"}else{let old=open;open=[];setTimeout(()=>old.forEach(x=>x.b.textContent="❔"),700)}}};grid.appendChild(b)});
+}
+function guess(s){
+let n=Math.ceil(Math.random()*100),tries=0;
+s.innerHTML=`<h3>Guess a number between 1 and 100</h3><input id="number" type="number" min="1" max="100"><button class="action" id="check">Guess</button><h3 id="hint">You have unlimited tries!</h3><button onclick="start('guess')">Restart</button>`;
+document.getElementById("check").onclick=()=>{let v=Number(document.getElementById("number").value);tries++;let h=document.getElementById("hint");if(!v||v<1||v>100){h.textContent="Enter a number from 1 to 100";return}h.textContent=v===n?"🎉 Correct! Guesses: "+tries:v<n?"📈 Too low! Try higher.":"📉 Too high! Try lower."};
+}
+function rps(s){
+s.innerHTML=`<h3>Choose your move!</h3><div class="big">✊ ✋ ✌️</div><button class="action" onclick="playRps('Rock')">✊ Rock</button><button class="action" onclick="playRps('Paper')">✋ Paper</button><button class="action" onclick="playRps('Scissors')">✌️ Scissors</button><h3 id="result">Ready?</h3>`;
+}
+function playRps(v){
+let a=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)],r=v===a?"It's a draw!":(v==="Rock"&&a==="Scissors"||v==="Paper"&&a==="Rock"||v==="Scissors"&&a==="Paper")?"🎉 You win!":"Computer wins!";
+document.getElementById("result").textContent="You: "+v+" | Computer: "+a+" — "+r;
+}
+function reaction(s){
+s.innerHTML=`<h3>Wait for GREEN, then tap!</h3><button id="react" style="width:100%;height:160px;background:#7130a5;color:white;border:0;border-radius:15px;font-size:24px">START</button><h3 id="reactionResult">Test your reflexes</h3>`;
+let b=document.getElementById("react"),ready=false,started=false,t;
+b.onclick=()=>{if(!started){started=true;b.textContent="WAIT...";b.style.background="#b45309";t=setTimeout(()=>{ready=true;b.textContent="TAP NOW!";b.style.background="#16a34a";window.rt=Date.now()},1000+Math.random()*3000)}else if(!ready){clearTimeout(t);b.textContent="Too early! Restart";started=false}else{document.getElementById("reactionResult").textContent="Your reaction: "+(Date.now()-window.rt)+" ms";b.textContent="PLAY AGAIN";b.style.background="#7130a5";ready=false;started=false}};
+}
+function snake(s){
+s.innerHTML=`<h3>Eat the fruit! Use arrow keys or buttons.</h3><canvas id="board" width="300" height="300"></canvas><h3 id="snakeScore">Score: 0</h3><div><button onclick="change(0,-1)">⬆️</button><br><button onclick="change(-1,0)">⬅️</button><button onclick="change(0,1)">⬇️</button><button onclick="change(1,0)">➡️</button></div><button class="action" onclick="start('snake')">Restart</button>`;
+let c=document.getElementById("board"),ctx=c.getContext("2d"),sn=[{x:7,y:7}],d={x:1,y:0},food={x:12,y:7},score=0;
+window.change=(x,y)=>{if(x!==-d.x||y!==-d.y)d={x,y}};
+document.onkeydown=e=>{if(e.key==="ArrowUp")change(0,-1);if(e.key==="ArrowDown")change(0,1);if(e.key==="ArrowLeft")change(-1,0);if(e.key==="ArrowRight")change(1,0)};
+loop=setInterval(()=>{let h={x:sn[0].x+d.x,y:sn[0].y+d.y};if(h.x<0||h.y<0||h.x>=15||h.y>=15||sn.some(p=>p.x===h.x&&p.y===h.y)){clearInterval(loop);alert("Game over! Score: "+score);return}sn.unshift(h);if(h.x===food.x&&h.y===food.y){score++;document.getElementById("snakeScore").textContent="Score: "+score;food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}else sn.pop();ctx.fillStyle="#090714";ctx.fillRect(0,0,300,300);ctx.fillStyle="#c084fc";sn.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18));ctx.fillStyle="#f43f5e";ctx.fillRect(food.x*20,food.y*20,18,18)},150);
+}
+function space(s){
+s.innerHTML=`<h3>Move your spaceship and shoot enemies!</h3><canvas id="spaceBoard" width="320" height="380"></canvas><h3 id="spaceScore">Score: 0 | Lives: 3</h3><div><button onclick="moveShip(-1)">⬅️</button><button class="action" onclick="fire()">FIRE 🚀</button><button onclick="moveShip(1)">➡️</button></div><p>Keyboard: ← → to move, Space to fire.</p><button class="action" onclick="start('space')">Restart</button>`;
+let c=document.getElementById("spaceBoard"),ctx=c.getContext("2d"),ship=160,bullets=[],enemies=[],score=0,lives=3,ended=false;
+window.moveShip=x=>ship=Math.max(15,Math.min(305,ship+x*18));
+window.fire=()=>{if(!ended)bullets.push({x:ship,y:340})};
+document.onkeydown=e=>{if(e.key==="ArrowLeft")moveShip(-1);if(e.key==="ArrowRight")moveShip(1);if(e.code==="Space")fire()};
+let frame=0;
+loop=setInterval(()=>{
+if(ended)return;
+frame++;
+if(frame%35===0)enemies.push({x:15+Math.random()*290,y:0});
+bullets.forEach(b=>b.y-=7);enemies.forEach(e=>e.y+=2);
+bullets=bullets.filter(b=>b.y>0&& !enemies.some(e=>Math.abs(e.x-b.x)<17&&Math.abs(e.y-b.y)<17));
+enemies=enemies.filter(e=>{if(e.y>355){lives--;return false}return true});
+ctx.fillStyle="#090714";ctx.fillRect(0,0,320,380);
+ctx.fillStyle="#c084fc";ctx.font="24px Arial";ctx.fillText("🚀",ship-13,365);
+ctx.font="20px Arial";bullets.forEach(b=>ctx.fillText("🔹",b.x-9,b.y));
+enemies.forEach(e=>ctx.fillText("👾",e.x-10,e.y+10));
+document.getElementById("spaceScore").textContent="Score: "+score+" | Lives: "+lives;
+if(lives<=0){ended=true;clearInterval(loop);ctx.fillStyle="white";ctx.font="24px Arial";ctx.fillText("GAME OVER",85,190);ctx.font="16px Arial";ctx.fillText("Restart to play again",90,220)}
+score=Math.floor(frame/35);
+},40);
+}
 render();
-
-const area=()=>document.getElementById('gameArea');
-function openModal(name){
- document.getElementById('gameTitle').textContent=name;
- document.getElementById('overlay').style.display='flex';
-}
-function closeGame(){
- document.getElementById('overlay').style.display='none';
- if(window.gameCleanup)window.gameCleanup();
- window.gameCleanup=null;
-}
-function startGame(id){
- if(window.gameCleanup)window.gameCleanup();
- window.gameCleanup=null;
- let g=games.find(x=>x.id===id);openModal(g.name);
- if(id==='memory')memoryGame();
- if(id==='tap')tapGame();
- if(id==='guess')guessGame();
- if(id==='rps')rpsGame();
- if(id==='reaction')reactionGame();
- if(id==='snake')snakeGame();
-}
-function memoryGame(){
- let symbols=['🍎','🍌','🍇','🍒','🍉','🍋','🍓','🥝'];
- let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
- let first=null,lock=false,matched=0,moves=0;
- area().innerHTML=`<p>Find all matching pairs!</p><p id="moves">Moves: 0</p><div class="memory" id="board"></div>`;
- let board=document.getElementById('board');
- deck.forEach((s,i)=>{
-  let b=document.createElement('button');b.textContent='❔';
-  b.onclick=()=>{
-   if(lock||b.dataset.open||b.dataset.done)return;
-   b.textContent=s;b.dataset.open='1';
-   if(!first){first={b,s};return}
-   moves++;document.getElementById('moves').textContent='Moves: '+moves;
-   if(first.s===s){b.dataset.done='1';first.b.dataset.done='1';matched+=2;first=null;if(matched===16)area().insertAdjacentHTML('beforeend','<h2>🎉 You won!</h2>')}
-   else{lock=true;let old=first.b;first=null;setTimeout(()=>{b.textContent='❔';old.textContent='❔';delete b.dataset.open;delete old.dataset.open;lock=false},700)}
-  };board.appendChild(b);
- });
-}
-function tapGame(){
- area().innerHTML=`<p>Tap the button as many times as possible in 10 seconds!</p><h1 id="score">0</h1><h2 id="timer">10</h2><button id="tapBtn">START</button><p class="status" id="tapStatus">Ready?</p>`;
- let score=0,started=false,ended=false,timer=null;
- document.getElementById('tapBtn').onclick=()=>{
-  if(ended)return;
-  if(!started){started=true;let t=10;timer=setInterval(()=>{t--;document.getElementById('timer').textContent=t;if(t<=0){clearInterval(timer);ended=true;document.getElementById('tapStatus').textContent='Time up! Score: '+score}},1000);document.getElementById('tapStatus').textContent='GO!'}
-  if(started){score++;document.getElementById('score').textContent=score}
- };
- window.gameCleanup=()=>clearInterval(timer);
-}
-function guessGame(){
- let answer=Math.floor(Math.random()*100)+1,tries=0;
- area().innerHTML=`<p>Guess a number between 1 and 100.</p><input id="guessInput" type="number" min="1" max="100" placeholder="Number"><button id="guessBtn">GUESS</button><p class="status" id="guessStatus">You have unlimited tries!</p><button onclick="startGame('guess')">RESTART</button>`;
- document.getElementById('guessBtn').onclick=()=>{
-  let n=Number(document.getElementById('guessInput').value),s=document.getElementById('guessStatus');
-  if(!n||n<1||n>100){s.textContent='Enter a number from 1 to 100';return}
-  tries++;s.textContent=n===answer?'🎉 Correct! Attempts: '+tries:n<answer?'Too low! Try higher.':'Too high! Try lower.';
- };
-}
-function rpsGame(){
- area().innerHTML=`<p>Choose your move!</p><div class="big">✊ ✋ ✌️</div><button onclick="playRPS('Rock')">✊ Rock</button><button onclick="playRPS('Paper')">✋ Paper</button><button onclick="playRPS('Scissors')">✌️ Scissors</button><p class="status" id="rpsStatus">Let's play!</p>`;
-}
-function playRPS(user){
- let choices=['Rock','Paper','Scissors'],cpu=choices[Math.floor(Math.random()*3)];
- let result=user===cpu?'It is a draw!':((user==='Rock'&&cpu==='Scissors')||(user==='Paper'&&cpu==='Rock')||(user==='Scissors'&&cpu==='Paper'))?'🎉 You win!':'Computer wins!';
- document.getElementById('rpsStatus').textContent='You: '+user+' | Computer: '+cpu+' — '+result;
-}
-function reactionGame(){
- area().innerHTML=`<p>Wait until the box turns green, then tap it!</p><button id="reactBtn" style="width:100%;height:150px;background:#a83232">WAIT...</button><p class="status" id="reactStatus">Press start when ready.</p><button id="reactStart">START</button>`;
- let ready=false,start=0,timer=null;
- document.getElementById('reactStart').onclick=()=>{
-  clearTimeout(timer);ready=false;
-  let b=document.getElementById('reactBtn');b.style.background='#a83232';b.textContent='WAIT...';
-  document.getElementById('reactStatus').textContent='Wait for green!';
-  timer=setTimeout(()=>{ready=true;start=Date.now();b.style.background='#168b4a';b.textContent='TAP NOW!'},1500+Math.random()*3000);
- };
- document.getElementById('reactBtn').onclick=()=>{
-  if(!ready){document.getElementById('reactStatus').textContent='Too early! Try again.';clearTimeout(timer);return}
-  ready=false;document.getElementById('reactStatus').textContent='Your reaction: '+(Date.now()-start)+' ms';
- };
- window.gameCleanup=()=>clearTimeout(timer);
-}
-function snakeGame(){
- area().innerHTML=`<p>Use the arrow buttons to move the snake.</p><canvas id="snake" width="300" height="300"></canvas><p id="snakeScore">Score: 0</p><div class="controls"><button onclick="snakeDir(0,-1)">⬆️</button><br><button onclick="snakeDir(-1,0)">⬅️</button><button onclick="snakeDir(0,1)">⬇️</button><button onclick="snakeDir(1,0)">➡️</button></div><button onclick="startGame('snake')">RESTART</button><p class="status" id="snakeStatus">Good luck!</p>`;
- let c=document.getElementById('snake'),ctx=c.getContext('2d'),snake=[{x:7,y:7},{x:6,y:7},{x:5,y:7}],food={x:12,y:9},dir={x:1,y:0},next={x:1,y:0},score=0,alive=true;
- window.snakeDir=(x,y)=>{if(x!==-dir.x||y!==-dir.y)next={x,y}};
- function draw(){
-  if(!alive)return;
-  dir=next;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(h.x<0||h.x>=15||h.y<0||h.y>=15||snake.some(p=>p.x===h.x&&p.y===h.y)){alive=false;document.getElementById('snakeStatus').textContent='Game over! Score: '+score;return}
-  snake.unshift(h);
-  if(h.x===food.x&&h.y===food.y){score++;document.getElementById('snakeScore').textContent='Score: '+score;food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}
-  else snake.pop();
-  ctx.fillStyle='#080d0b';ctx.fillRect(0,0,300,300);
-  ctx.fillStyle='#8d55d8';snake.forEach(p=>ctx.fillRect(p.x*20+1,p.y*20+1,18,18));
-  ctx.fillStyle='#ffca55';ctx.fillRect(food.x*20+2,food.y*20+2,16,16);
- }
- let loop=setInterval(draw,140);
- window.gameCleanup=()=>clearInterval(loop);
-}
-document.addEventListener('keydown',e=>{
- if(!document.getElementById('overlay')||document.getElementById('overlay').style.display!=='flex')return;
- const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
- if(dirs[e.key]){e.preventDefault();if(window.snakeDir)window.snakeDir(...dirs[e.key])}
-});
-document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeGame()});
 </script>
 </body>
 </html>
