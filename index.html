@@ -81,7 +81,12 @@ const list=[
 {name:"Guess the Number",icon:"🔢",desc:"Can you guess the secret number?",cat:"Puzzle",id:"guess"},
 {name:"Rock Paper Scissors",icon:"✊",desc:"Challenge the computer!",cat:"Classic",id:"rps"},
 {name:"Reaction Test",icon:"⚡",desc:"Test how fast you react.",cat:"Arcade",id:"reaction"},
-{name:"Space Shooter",icon:"🚀",desc:"Defend the galaxy from enemies!",cat:"Action",id:"space"}
+{name:"Space Shooter",icon:"🚀",desc:"Defend the galaxy from enemies!",cat:"Action",id:"space"},
+{name:"Endless Runner",icon:"🏃",desc:"Run, jump and beat your high score!",cat:"Arcade",id:"runner"},
+{name:"Obstacle Escape",icon:"🚧",desc:"Dodge obstacles and survive!",cat:"Arcade",id:"escape"},
+{name:"Stickman Jump",icon:"🤸",desc:"Jump across challenging platforms!",cat:"Action",id:"stickjump"},
+{name:"Flappy Adventure",icon:"🐦",desc:"Fly through obstacles!",cat:"Arcade",id:"flappy"},
+{name:"Brick Breaker",icon:"🧱",desc:"Break every brick!",cat:"Classic",id:"brick"}
 ];
 let current="All";
 function render(){
@@ -108,6 +113,11 @@ if(id==="guess")guess(s);
 if(id==="rps")rps(s);
 if(id==="reaction")reaction(s);
 if(id==="space")space(s);
+if(id==="runner")runner(s);
+if(id==="escape")escapeGame(s);
+if(id==="stickjump")stickJump(s);
+if(id==="flappy")flappy(s);
+if(id==="brick")brickBreaker(s);
 window.scrollTo(0,0);
 }
 function tap(s){
@@ -169,6 +179,116 @@ if(lives<=0){ended=true;clearInterval(loop);ctx.fillStyle="white";ctx.font="24px
 score=Math.floor(frame/35);
 },40);
 }
+
+function runner(s){
+let score=0,y=0,vy=0,ob=320,dead=false;
+s.innerHTML=`<h3>🏃 Endless Runner</h3><canvas id="runCanvas" width="320" height="220" style="width:100%;max-width:400px;background:#21113d;border-radius:12px"></canvas><h3 id="runScore">Score: 0</h3><button class="action" id="runJump">JUMP</button><button class="action" onclick="start('runner')">Restart</button><p>Jump over the obstacles!</p>`;
+let c=document.getElementById("runCanvas"),ctx=c.getContext("2d");
+document.getElementById("runJump").onclick=()=>{if(y===0&&!dead)vy=-11};
+loop=setInterval(()=>{
+if(dead)return;
+ctx.clearRect(0,0,320,220);
+vy+=0.6;y=Math.min(0,y+vy);
+ob-=5;if(ob< -20){ob=340;score++}
+ctx.fillStyle="#c084fc";ctx.fillRect(0,185,320,4);
+ctx.font="30px Arial";ctx.fillText("🏃",35,180+y);
+ctx.fillText("🪨",ob,180);
+if(ob<75&&ob>20&&y>-20){dead=true;ctx.fillText("GAME OVER",95,100)}
+else{score+=0.03;document.getElementById("runScore").textContent="Score: "+Math.floor(score)}
+},30);
+}
+
+function escapeGame(s){
+let x=145,score=0,rocks=[],dead=false;
+s.innerHTML=`<h3>🚧 Obstacle Escape</h3><canvas id="escCanvas" width="320" height="300" style="width:100%;max-width:400px;background:#21113d;border-radius:12px"></canvas><h3 id="escScore">Score: 0</h3><button class="action" onclick="window.escMove(-1)">⬅️</button><button class="action" onclick="window.escMove(1)">➡️</button><button class="action" onclick="start('escape')">Restart</button>`;
+let c=document.getElementById("escCanvas"),ctx=c.getContext("2d");
+window.escMove=d=>{x=Math.max(15,Math.min(305,x+d*35))};
+loop=setInterval(()=>{
+if(dead)return;
+ctx.clearRect(0,0,320,300);
+if(Math.random()<0.035)rocks.push({x:20+Math.random()*280,y:0});
+rocks.forEach(r=>r.y+=4);
+rocks=rocks.filter(r=>r.y<310);
+ctx.font="25px Arial";ctx.fillText("🏃",x-13,275);
+rocks.forEach(r=>{ctx.fillText("🪨",r.x,r.y);if(r.y>245&&r.y<280&&Math.abs(r.x-x)<25)dead=true});
+score++;
+document.getElementById("escScore").textContent="Score: "+Math.floor(score/10);
+if(dead){ctx.font="24px Arial";ctx.fillText("GAME OVER",95,150)}
+},40);
+}
+
+function stickJump(s){
+let x=35,y=170,vy=0,score=0,platform=0,dead=false;
+s.innerHTML=`<h3>🤸 Stickman Jump</h3><canvas id="stickCanvas" width="320" height="260" style="width:100%;max-width:400px;background:#21113d;border-radius:12px"></canvas><h3 id="stickScore">Score: 0</h3><button class="action" id="stickJumpBtn">JUMP</button><button class="action" onclick="start('stickjump')">Restart</button>`;
+let c=document.getElementById("stickCanvas"),ctx=c.getContext("2d");
+document.getElementById("stickJumpBtn").onclick=()=>{if(y>=170&&!dead)vy=-12};
+loop=setInterval(()=>{
+if(dead)return;
+ctx.clearRect(0,0,320,260);
+vy+=0.55;y+=vy;
+if(y>170){y=170;vy=0;score++}
+ctx.fillStyle="#c084fc";ctx.fillRect(0,205,320,5);
+ctx.font="30px Arial";ctx.fillText("🤸",x,y+30);
+platform+=3;
+if(platform>320)platform=0;
+ctx.fillStyle="#a855f7";ctx.fillRect(platform,185,45,8);
+if(platform>x-5&&platform<x+25&&y>150){dead=true}
+document.getElementById("stickScore").textContent="Score: "+score;
+if(dead){ctx.font="23px Arial";ctx.fillText("GAME OVER",95,110)}
+},35);
+}
+
+function flappy(s){
+let y=120,vy=0,pipes=[],score=0,dead=false;
+s.innerHTML=`<h3>🐦 Flappy Adventure</h3><canvas id="flapCanvas" width="320" height="300" style="width:100%;max-width:400px;background:#39236a;border-radius:12px;touch-action:manipulation"></canvas><h3 id="flapScore">Score: 0</h3><button class="action" id="flapBtn">FLAP!</button><button class="action" onclick="start('flappy')">Restart</button>`;
+let c=document.getElementById("flapCanvas"),ctx=c.getContext("2d");
+document.getElementById("flapBtn").onclick=()=>{if(!dead)vy=-6};
+c.onclick=()=>{if(!dead)vy=-6};
+loop=setInterval(()=>{
+if(dead)return;
+vy+=0.35;y+=vy;
+if(Math.random()<0.025)pipes.push({x:320,gap:100+Math.random()*100});
+pipes.forEach(p=>p.x-=3);
+pipes=pipes.filter(p=>p.x>-40);
+ctx.clearRect(0,0,320,300);
+ctx.font="25px Arial";ctx.fillText("🐦",45,y);
+pipes.forEach(p=>{
+ctx.fillStyle="#a3e635";
+ctx.fillRect(p.x,0,35,p.gap-45);
+ctx.fillRect(p.x,p.gap+45,35,300);
+if(p.x<65&&p.x>30&&(y<p.gap-30||y>p.gap+30))dead=true;
+if(p.x===63)score++;
+});
+if(y<0||y>280)dead=true;
+document.getElementById("flapScore").textContent="Score: "+score;
+if(dead){ctx.fillStyle="white";ctx.font="23px Arial";ctx.fillText("GAME OVER",95,150)}
+},30);
+}
+
+function brickBreaker(s){
+let x=140,bx=160,by=180,dx=3,dy=-3,score=0,dead=false;
+let bricks=Array.from({length:15},(_,i)=>({x:8+(i%5)*62,y:15+Math.floor(i/5)*25,alive:true}));
+s.innerHTML=`<h3>🧱 Brick Breaker</h3><canvas id="brickCanvas" width="320" height="260" style="width:100%;max-width:400px;background:#21113d;border-radius:12px"></canvas><h3 id="brickScore">Bricks: 0 / 15</h3><button class="action" onclick="window.brickMove(-1)">⬅️</button><button class="action" onclick="window.brickMove(1)">➡️</button><button class="action" onclick="start('brick')">Restart</button>`;
+let c=document.getElementById("brickCanvas"),ctx=c.getContext("2d");
+window.brickMove=d=>x=Math.max(0,Math.min(260,x+d*25));
+loop=setInterval(()=>{
+if(dead)return;
+bx+=dx;by+=dy;
+if(bx<7||bx>313)dx=-dx;
+if(by<7)dy=-dy;
+if(by>225&&bx>x&&bx<x+60&&dy>0)dy=-dy;
+if(by>260){dead=true}
+bricks.forEach(b=>{if(b.alive&&bx>b.x&&bx<b.x+55&&by>b.y&&by<b.y+18){b.alive=false;dy=-dy;score++}});
+ctx.clearRect(0,0,320,260);
+ctx.fillStyle="#c084fc";ctx.fillRect(x,235,60,9);
+ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(bx,by,6,0,Math.PI*2);ctx.fill();
+bricks.forEach(b=>{if(b.alive){ctx.fillStyle="#a855f7";ctx.fillRect(b.x,b.y,55,18)}});
+document.getElementById("brickScore").textContent="Bricks: "+score+" / 15";
+if(score===15)dead=true;
+if(dead){ctx.fillStyle="white";ctx.font="20px Arial";ctx.fillText(score===15?"YOU WIN!":"GAME OVER",100,145)}
+},25);
+}
+
 render();
 </script>
   
